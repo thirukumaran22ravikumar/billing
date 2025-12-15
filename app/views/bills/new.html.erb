@@ -1,5 +1,6 @@
 <h2 class="text-2xl mb-4">Create New Bill</h2>
 
+
 <%= form_with url: bills_path, method: :post, local: true do |form| %>
   <div class="mb-4">
     <%= form.label :customer_email, "Customer Email" %>
@@ -38,7 +39,30 @@
     <%= form.submit "Generate Bill", class: "bg-green-600 text-white px-4 py-2 rounded" %>
   </div>
 
-  <%= link_to 'Create new Product', new_product_path %>
+  
+  <br>
+
+  <div class="m-4">
+    
+    <!-- Products Button -->
+    <%= link_to products_path,
+        class: "flex items-center gap-2 bg-gray-600 text-white px-4 py-2 rounded hover:bg-gray-700" do %>
+      Products
+    <% end %>
+    <br>
+
+    <!-- Create Product + Icon Button -->
+    <%= link_to new_product_path,
+        class: "flex items-center gap-2 bg-blue-600 text-white px-4 py-2 rounded-full hover:bg-blue-700" do %>
+        <span>Create Product</span>
+        <span class="text-xl font-bold leading-none">+</span>
+      
+    <% end %>
+
+  </div>
+
+
+
 
 <% end %>
 
